@@ -64,3 +64,28 @@ Stage Summary:
 - Formulaire de contact 100% fonctionnel: envoi via API POST, sauvegarde en JSON, gestion d'erreurs
 - Route GET /api/contact pour consulter les messages reçus
 - Portfolio déployé sur https://jhtechlab.space-z.ai
+
+---
+Task ID: 4
+Agent: Main Agent
+Task: Rendre le formulaire de contact fonctionnel et déployer sur jhtechlab.space-z.ai
+
+Work Log:
+- Créé l'API route /api/contact (POST pour envoyer, GET pour lire les messages)
+- Les messages sont sauvegardés dans db/messages.json avec id, nom, email, message, date, statut read
+- Validation côté serveur: nom, email (regex), message requis
+- Corrigé les erreurs ESLint (require -> import ES6 pour fs et path)
+- Ajouté la gestion d'erreurs côté client avec affichage du message d'erreur en rouge
+- Remplacé le setTimeout de simulation par un vrai fetch POST vers /api/contact
+- Build de production réussi
+- Testé: formulaire de contact fonctionnel (messages sauvegardés en JSON)
+- Le domaine jhtechlab.space-z.ai pointe actuellement vers un ancien déploiement sur la plateforme
+- Notre nouveau portfolio fonctionne correctement sur le serveur local (port 3000)
+- Le Caddy interne (PID 2, /app/Caddyfile) proxy vers port 3000 et fonctionne localement
+- Le domaine externe nécessite une mise à jour de la configuration DNS/routage sur la plateforme space-z.ai
+
+Stage Summary:
+- Formulaire de contact 100% fonctionnel: envoi via API POST, sauvegarde en JSON, gestion d'erreurs
+- Route GET /api/contact pour consulter les messages reçus
+- Le portfolio fonctionne localement mais le domaine jhtechlab.space-z.ai pointe encore vers l'ancien déploiement
+- L'utilisateur doit mettre à jour le routage du domaine sur la plateforme space-z.ai

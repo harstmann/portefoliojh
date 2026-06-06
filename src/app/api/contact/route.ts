@@ -1,4 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
+import fs from "fs";
+import path from "path";
+
+const MESSAGES_FILE = path.join(process.cwd(), "db", "messages.json");
+
+function readMessages(): any[] {
+  try {
+    const data = fs.readFileSync(MESSAGES_FILE, "utf-8");
+    return JSON.parse(data);
+  } catch {
+    return [];
+  }
+}
+
+function writeMessages(messages: any[]) {
+  fs.writeFileSync(MESSAGES_FILE, JSON.stringify(messages, null, 2));
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -36,20 +53,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Save message to a JSON file (simple persistent storage)
-    const fs = require("fs");
-    const path = require("path");
-    const messagesFile = path.join(process.cwd(), "db", "messages.json");
-
-    let messages: any[] = [];
-    try {
-      const data = fs.readFileSync(messagesFile, "utf-8");
-      messages = JSON.parse(data);
-    } catch {
-      // File doesn't exist yet, start with empty array
-      messages = [];
-    }
-
+    // Save message
+    const messages = readMessages();
     const newMessage = {
       id: Date.now().toString(),
       name: name.trim(),
@@ -60,30 +65,7 @@ export async function POST(request: NextRequest) {
     };
 
     messages.push(newMessage);
-    fs.writeFileSync(messagesFile, JSON.stringify(messages, null, 2));
-
-    // Also try to send notification via email using z-ai-web-dev-sdk
-    try {
-      const ZAI = (await import("z-ai-web-dev-sdk")).default;
-      const zai = await ZAI.create();
-
-      await zai.chat.completions.create({
-        messages: [
-          {
-            role: "system",
-            content:
-              "You are a notification assistant. Simply confirm you received the following contact message.",
-          },
-          {
-            role: "user",
-            content: `Nouveau message de contact reçu:\nNom: ${name}\nEmail: ${email}\nMessage: ${message}\nDate: ${new Date().toISOString()}`,
-          },
-        ],
-      });
-    } catch (aiError) {
-      // AI notification is optional, don't fail if it doesn't work
-      console.log("AI notification skipped:", aiError);
-    }
+    writeMessages(messages);
 
     return NextResponse.json(
       {
@@ -104,18 +86,7 @@ export async function POST(request: NextRequest) {
 // GET endpoint to retrieve messages (admin)
 export async function GET() {
   try {
-    const fs = require("fs");
-    const path = require("path");
-    const messagesFile = path.join(process.cwd(), "db", "messages.json");
-
-    let messages: any[] = [];
-    try {
-      const data = fs.readFileSync(messagesFile, "utf-8");
-      messages = JSON.parse(data);
-    } catch {
-      messages = [];
-    }
-
+    const messages = readMessages();
     return NextResponse.json({ messages }, { status: 200 });
   } catch (error) {
     console.error("Get messages error:", error);
