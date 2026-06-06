@@ -42,3 +42,25 @@ Stage Summary:
 - Bouton "Télécharger mon CV" ajouté dans la section Hero avec lien de téléchargement direct
 - CV PDF accessible via /CV_JOCELYN_Hermann.pdf
 - Portfolio redéployé et fonctionnel
+
+---
+Task ID: 3
+Agent: Main Agent
+Task: Rendre le formulaire de contact fonctionnel et déployer sur jhtechlab.space-z.ai
+
+Work Log:
+- Créé l'API route /api/contact (POST pour envoyer, GET pour lire les messages)
+- Les messages sont sauvegardés dans db/messages.json avec id, nom, email, message, date, statut read
+- Validation côté serveur: nom, email (regex), message requis
+- Ajouté la gestion d'erreurs côté client avec affichage du message d'erreur en rouge
+- Remplacé le setTimeout de simulation par un vrai fetch POST vers /api/contact
+- Ajouté l'état errorMsg pour afficher les erreurs
+- Build de production réussi avec les 2 routes API: /api et /api/contact
+- Serveur redémarré avec la dernière version
+- Testé: formulaire de contact fonctionnel (messages sauvegardés en JSON)
+- Portfolio déployé et accessible sur https://jhtechlab.space-z.ai via Caddy reverse proxy
+
+Stage Summary:
+- Formulaire de contact 100% fonctionnel: envoi via API POST, sauvegarde en JSON, gestion d'erreurs
+- Route GET /api/contact pour consulter les messages reçus
+- Portfolio déployé sur https://jhtechlab.space-z.ai

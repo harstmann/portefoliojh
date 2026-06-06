@@ -1255,20 +1255,39 @@ function ContactSection() {
   const [formState, setFormState] = useState({ name: '', email: '', message: '' })
   const [sending, setSending] = useState(false)
   const [sent, setSent] = useState(false)
+  const [errorMsg, setErrorMsg] = useState('')
 
   const handleSubmit = useCallback(
-    (e: React.FormEvent) => {
+    async (e: React.FormEvent) => {
       e.preventDefault()
       setSending(true)
-      // Simulate sending
-      setTimeout(() => {
+      setErrorMsg('')
+
+      try {
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(formState),
+        })
+
+        const data = await response.json()
+
+        if (!response.ok) {
+          setErrorMsg(data.error || "Une erreur est survenue")
+          setSending(false)
+          return
+        }
+
         setSending(false)
         setSent(true)
         setFormState({ name: '', email: '', message: '' })
-        setTimeout(() => setSent(false), 3000)
-      }, 1500)
+        setTimeout(() => setSent(false), 5000)
+      } catch {
+        setErrorMsg("Erreur de connexion au serveur")
+        setSending(false)
+      }
     },
-    []
+    [formState]
   )
 
   return (
@@ -1325,6 +1344,11 @@ function ContactSection() {
                   className="bg-white/5 border-white/10 text-foreground placeholder:text-muted-foreground/50 font-mono resize-none"
                 />
               </div>
+              {errorMsg && (
+                <p className="text-sm font-mono text-red-400 flex items-center gap-2">
+                  <X className="h-4 w-4" /> {errorMsg}
+                </p>
+              )}
               <Button
                 type="submit"
                 disabled={sending}
@@ -1343,7 +1367,7 @@ function ContactSection() {
                   </span>
                 ) : sent ? (
                   <span className="flex items-center gap-2">
-                    <CheckCircle2 className="h-4 w-4" /> Message envoyé !
+                    <CheckCircle2 className="h-4 w-4" /> Message envoyé avec succès !
                   </span>
                 ) : (
                   <span className="flex items-center gap-2">
