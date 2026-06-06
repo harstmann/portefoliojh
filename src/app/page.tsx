@@ -37,6 +37,7 @@ import {
   MessageCircle,
   Building2,
   Star,
+  Download,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -722,6 +723,14 @@ function HeroSection() {
             <FolderKanban className="mr-2 h-4 w-4" />
             Voir mes projets
           </Button>
+          <a
+            href="/CV_JOCELYN_Hermann.pdf"
+            download
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 h-auto text-base font-mono rounded-md border border-white/10 text-foreground hover:bg-white/5 transition-colors"
+          >
+            <Download className="h-4 w-4" />
+            Télécharger mon CV
+          </a>
         </motion.div>
 
         {/* Tech stack pills */}

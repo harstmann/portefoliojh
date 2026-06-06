@@ -22,3 +22,23 @@ Stage Summary:
 - 7 sections: Hero, Services, Expertise, Projets, Parcours, Contact, Footer
 - Ajouts par rapport à l'original: Vue.js, Django, Flutter, React Native, Java, PHP, langues, méthodologies
 - Design amélioré: typing animation, particle background, glass-morphism, gradient accents
+
+---
+Task ID: 2
+Agent: Main Agent
+Task: Remplacer la photo de profil et ajouter le CV téléchargeable
+
+Work Log:
+- Remplacé /public/avatar.png par l'image uploadée (imageharstmanncv.png)
+- Copié le CV (JOCELYN Hermann.pdf.pdf) vers /public/CV_JOCELYN_Hermann.pdf
+- Ajouté l'icône Download dans les imports lucide-react
+- Ajouté un bouton "Télécharger mon CV" dans la section Hero (à côté des boutons existants)
+- Build de production réussi
+- Serveur redémarré sur le port 3000
+- Vérifié: CV PDF accessible (HTTP 200), avatar accessible (HTTP 200), bouton de téléchargement visible
+
+Stage Summary:
+- Photo de profil remplacée par l'image uploadée par l'utilisateur
+- Bouton "Télécharger mon CV" ajouté dans la section Hero avec lien de téléchargement direct
+- CV PDF accessible via /CV_JOCELYN_Hermann.pdf
+- Portfolio redéployé et fonctionnel
